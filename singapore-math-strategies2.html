@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Singapore Math Strategy Bank – Olivia</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=DM+Serif+Display&display=swap');
+  :root {
+    --cream:#FDFAF4;--ink:#1E1A14;--teal:#2A7F7F;--teal-light:#E6F4F4;
+    --amber:#E8A020;--amber-light:#FEF5E4;--coral:#E05A3A;--coral-light:#FDEEE9;
+    --violet:#5B4B9A;--violet-light:#EEEAF8;--green:#3A8A5A;--green-light:#E6F4EB;
+    --border:#DDD8CE;--ixl:#0077CC;--ixl-light:#E6F2FF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;}
+  header{background:var(--teal);color:white;padding:2rem 1.5rem 1.5rem;text-align:center;}
+  header h1{font-family:'DM Serif Display',serif;font-size:2rem;letter-spacing:-0.5px;margin-bottom:0.25rem;}
+  header p{font-size:0.95rem;opacity:0.88;max-width:520px;margin:0 auto;}
+  .badge{display:inline-block;background:var(--amber);color:var(--ink);font-size:0.72rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:20px;margin-bottom:0.6rem;letter-spacing:0.05em;text-transform:uppercase;}
+  .filter-bar{display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;padding:1.2rem 1rem;background:white;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;}
+  .filter-btn{padding:0.4rem 1rem;border-radius:20px;border:1.5px solid var(--border);background:white;font-family:'Nunito',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;transition:all 0.15s;color:var(--ink);}
+  .filter-btn:hover{border-color:var(--teal);color:var(--teal);}
+  .filter-btn.active{background:var(--teal);color:white;border-color:var(--teal);}
+  main{max-width:860px;margin:0 auto;padding:1.5rem 1rem 3rem;display:grid;gap:1.2rem;}
+  .strategy-card{background:white;border-radius:12px;border:1.5px solid var(--border);overflow:hidden;transition:box-shadow 0.15s;}
+  .strategy-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.08);}
+  .card-header{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;cursor:pointer;user-select:none;}
+  .card-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+  .card-meta{flex:1;}
+  .card-meta h2{font-size:1rem;font-weight:800;margin-bottom:0.1rem;}
+  .card-meta .tag{font-size:0.72rem;font-weight:700;padding:0.1rem 0.5rem;border-radius:10px;display:inline-block;}
+  .chevron{font-size:1.1rem;color:#aaa;transition:transform 0.2s;}
+  .card-body{display:none;padding:0 1.2rem 1.2rem;border-top:1px solid var(--border);}
+  .card-body.open{display:block;}
+  .chevron.open{transform:rotate(180deg);}
+  .section-label{font-size:0.7rem;font-weight:900;text-transform:uppercase;letter-spacing:0.08em;color:#999;margin:1rem 0 0.4rem;}
+  .steps{list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:0.5rem;}
+  .steps li{counter-increment:step;display:flex;gap:0.7rem;align-items:flex-start;font-size:0.9rem;}
+  .steps li::before{content:counter(step);font-weight:900;font-size:0.75rem;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:white;background:var(--teal);}
+  .example-box{border-radius:8px;padding:0.8rem 1rem;font-size:0.88rem;margin-top:0.4rem;}
+  .visual-block{font-family:monospace;font-size:0.85rem;background:rgba(0,0,0,0.04);border-radius:6px;padding:0.6rem 0.8rem;margin-top:0.5rem;white-space:pre-line;line-height:1.8;}
+  .tip-box{display:flex;gap:0.6rem;align-items:flex-start;background:var(--amber-light);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:0.7rem 0.8rem;font-size:0.85rem;margin-top:0.8rem;}
+  .tip-box .tip-icon{font-size:1rem;flex-shrink:0;}
+  .ixl-section{margin-top:1rem;}
+  .ixl-intro{font-size:0.82rem;color:#444;margin-bottom:0.5rem;background:var(--ixl-light);border-left:3px solid var(--ixl);border-radius:0 6px 6px 0;padding:0.6rem 0.8rem;}
+  .ixl-intro strong{color:var(--ixl);}
+  .ixl-grid{display:flex;flex-direction:column;gap:0.5rem;margin-top:0.5rem;}
+  .ixl-row{display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;}
+  .ixl-label{font-size:0.8rem;color:#444;flex:1;min-width:160px;}
+  .ixl-chips{display:flex;gap:0.3rem;flex-wrap:wrap;}
+  .ixl-chip{display:inline-block;background:var(--ixl);color:white;font-size:0.7rem;font-weight:800;padding:0.25rem 0.6rem;border-radius:6px;letter-spacing:0.04em;text-decoration:none;transition:background 0.15s;font-family:monospace;}
+  .ixl-chip:hover{background:#005fa3;}
+  .rit-badge{display:inline-block;font-size:0.65rem;font-weight:800;padding:0.1rem 0.45rem;border-radius:10px;text-transform:uppercase;letter-spacing:0.04em;margin-left:0.2rem;vertical-align:middle;}
+  .rit-low{background:#FDE8E8;color:#b03030;}
+  .rit-mid{background:#FFF3CD;color:#8a6000;}
+  .rit-high{background:#E6F4EB;color:#2a6a40;}
+  .video-section{margin-top:1rem;}
+  .video-links{display:flex;flex-direction:column;gap:0.5rem;margin-top:0.4rem;}
+  .video-link{display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.8rem;background:#f8f4ff;border:1.5px solid #d0c4f0;border-radius:8px;text-decoration:none;color:var(--violet);font-size:0.84rem;font-weight:700;transition:background 0.15s,border-color 0.15s;}
+  .video-link:hover{background:var(--violet-light);border-color:var(--violet);}
+  .video-play{width:28px;height:28px;background:var(--violet);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:white;font-size:0.7rem;}
+  .video-meta{display:flex;flex-direction:column;}
+  .video-source{font-size:0.7rem;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:0.04em;}
+  .hidden{display:none!important;}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">Olivia · Marshall Cavendish · IXL MAP Plan</div>
+  <h1>Singapore Math Strategy Bank</h1>
+  <p>Each strategy links directly to Olivia's IXL skills — click any code button to go straight to that skill</p>
+</header>
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filter('all',this)">All Strategies</button>
+  <button class="filter-btn" onclick="filter('number-sense',this)">Number Sense</button>
+  <button class="filter-btn" onclick="filter('addition',this)">Addition</button>
+  <button class="filter-btn" onclick="filter('subtraction',this)">Subtraction</button>
+  <button class="filter-btn" onclick="filter('multiplication',this)">Multiplication</button>
+  <button class="filter-btn" onclick="filter('division',this)">Division</button>
+  <button class="filter-btn" onclick="filter('fractions',this)">Fractions</button>
+  <button class="filter-btn" onclick="filter('word-problems',this)">Word Problems</button>
+</div>
+<main id="cards">
+
+<!-- CARD 1: Number Bonds -->
+<div class="strategy-card" data-tags="number-sense addition subtraction">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-icon" style="background:#E6F4F4;">🔵</div>
+    <div class="card-meta">
+      <h2>Number Bonds</h2>
+      <span class="tag" style="background:var(--teal-light);color:var(--teal);">Number Sense · Addition · Subtraction</span>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="section-label">What it is</div>
+    <p style="font-size:0.9rem;">Number bonds show how a whole number is made of two parts. This is the foundation of Singapore Math — everything else builds on it.</p>
+    <div class="section-label">How to use it</div>
+    <ol class="steps">
+      <li>Write the <strong>whole</strong> number in a circle at the top.</li>
+      <li>Draw two lines branching down to two smaller circles (the <strong>parts</strong>).</li>
+      <li>Practice filling in the missing piece — top or either bottom circle can be unknown.</li>
+    </ol>
+    <div class="section-label">Example</div>
+    <div class="example-box" style="background:var(--teal-light);">
+      <strong>Whole: 12</strong>
+      <div class="visual-block">      12
+     /    \
+    8      ?
+→  ? = 4
+
+Also works for subtraction: 12 − 8 = 4</div>
+    </div>
+    <div class="tip-box"><span class="tip-icon">💡</span><span>Use physical objects (coins, blocks) to build the bond before drawing it. Reinforce with "part-part-whole" mats.</span></div>
+    <div class="ixl-section">
+      <div class="section-label">🎯 Olivia's IXL Skills</div>
+      <div class="ixl-intro"><strong>Draw a number bond on paper FIRST</strong>, then complete the IXL problem.</div>
+      <div class="ixl-grid">
+        <div class="ixl-row">
+          <span class="ixl-label">Addition facts to 10 <span class="rit-badge rit-low">RIT &lt;168</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/addition-facts-sums-up-to-10" target="_blank">WUL</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/complete-the-addition-sentence-sums-up-to-10" target="_blank">N2N</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/add-in-any-order" target="_blank">2FF</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Subtraction facts to 10 <span class="rit-badge rit-low">RIT &lt;168</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/subtraction-facts-up-to-10" target="_blank">EQK</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/make-a-number-using-subtraction-up-to-10" target="_blank">RSR</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/complete-the-subtraction-sentence-up-to-10" target="_blank">J6J</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Fact families to 10 <span class="rit-badge rit-low">RIT &lt;168</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/fact-families-up-to-10" target="_blank">WD2</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/relate-addition-and-subtraction-sentences-up-to-10" target="_blank">LPQ</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Addition facts to 20 <span class="rit-badge rit-mid">RIT 168–175</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/addition-facts-sums-up-to-20" target="_blank">6TM</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/make-a-number-using-addition-sums-up-to-20" target="_blank">UMX</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/complete-the-addition-sentence-sums-up-to-20" target="_blank">5BP</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Subtraction facts to 20 <span class="rit-badge rit-mid">RIT 168–175</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/subtraction-facts-up-to-20" target="_blank">PV5</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/make-a-number-using-subtraction-up-to-20" target="_blank">JJS</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/complete-the-subtraction-sentence-up-to-20" target="_blank">ZSR</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="video-section">
+      <div class="section-label">📺 Watch & Learn</div>
+      <div class="video-links">
+        <a class="video-link" href="https://www.youtube.com/watch?v=kn26on8U1X4" target="_blank"><div class="video-play">▶</div><div class="video-meta"><span>Number Bonds: Addition & Subtraction Sentences</span><span class="video-source">YouTube · Mr. Almeida (Singapore Math)</span></div></a>
+        <a class="video-link" href="https://www.youtube.com/watch?v=BGeE2WUc3PM" target="_blank"><div class="video-play">▶</div><div class="video-meta"><span>Making Number Stories with Number Bonds</span><span class="video-source">YouTube · Singapore Math Level 1</span></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 2: Make 10 -->
+<div class="strategy-card" data-tags="addition number-sense">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-icon" style="background:var(--amber-light);">🟡</div>
+    <div class="card-meta">
+      <h2>Make 10 (Bridging Through 10)</h2>
+      <span class="tag" style="background:var(--amber-light);color:#b07800;">Addition · Number Sense</span>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="section-label">What it is</div>
+    <p style="font-size:0.9rem;">Regroup one addend to make 10 first, then add the rest. Reduces errors and builds mental math speed.</p>
+    <div class="section-label">Steps</div>
+    <ol class="steps">
+      <li>Ask: <em>"How much more does this number need to reach 10?"</em></li>
+      <li>Take that amount from the other number.</li>
+      <li>Add the leftover to 10.</li>
+    </ol>
+    <div class="example-box" style="background:var(--amber-light);">
+      <div class="visual-block">8 + 6: 8 needs 2 more to reach 10.
+Split 6 → 2 + 4
+8 + 2 = 10, then 10 + 4 = 14 ✓</div>
+    </div>
+    <div class="tip-box"><span class="tip-icon">💡</span><span>Use a ten-frame so Olivia sees the bridge to 10 visually, not just memorizes it.</span></div>
+    <div class="ixl-section">
+      <div class="section-label">🎯 Olivia's IXL Skills</div>
+      <div class="ixl-intro"><strong>Say aloud: "What does this number need to reach 10?"</strong> Write the split on paper before clicking.</div>
+      <div class="ixl-grid">
+        <div class="ixl-row">
+          <span class="ixl-label">Complete addition to make ten <span class="rit-badge rit-low">RIT &lt;168</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/complete-the-addition-sentence-to-make-ten" target="_blank">5MN</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/make-a-number-using-addition-sums-up-to-10" target="_blank">VSE</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/ways-to-make-a-number-addition-sentences-up-to-10" target="_blank">K48</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Add using doubles plus/minus one <span class="rit-badge rit-mid">RIT 168–175</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/add-using-doubles-plus-one" target="_blank">XAY</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/add-using-doubles-minus-one" target="_blank">FRN</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Add three numbers — make ten <span class="rit-badge rit-mid">RIT 168–175</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/add-three-numbers-make-ten" target="_blank">8B2</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/add-three-numbers" target="_blank">RL2</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Subtracting to and from 10 <span class="rit-badge rit-mid">RIT 168–175</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-2/subtracting-to-and-from-10" target="_blank">6EY</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="video-section">
+      <div class="section-label">📺 Watch & Learn</div>
+      <div class="video-links">
+        <a class="video-link" href="https://www.khanacademy.org/math/early-math/cc-early-math-add-sub-basics/cc-early-math-make-10/e/making-ten" target="_blank"><div class="video-play">▶</div><div class="video-meta"><span>Make 10 — Interactive Practice & Video</span><span class="video-source">Khan Academy · Early Math</span></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 3: Bar Model -->
+<div class="strategy-card" data-tags="word-problems addition subtraction multiplication division fractions">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-icon" style="background:var(--violet-light);">📊</div>
+    <div class="card-meta">
+      <h2>Bar Model (Model Drawing)</h2>
+      <span class="tag" style="background:var(--violet-light);color:var(--violet);">Word Problems · All Operations</span>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="section-label">What it is</div>
+    <p style="font-size:0.9rem;">The signature Singapore Math strategy. Draw rectangles to represent quantities before writing any equation.</p>
+    <div class="section-label">Steps</div>
+    <ol class="steps">
+      <li>Read the problem. Identify what's known and unknown.</li>
+      <li>Draw one long bar for the <strong>whole</strong>; divide into parts.</li>
+      <li>Label known parts with numbers, unknown part with <strong>?</strong></li>
+      <li>Write and solve the equation the model reveals.</li>
+    </ol>
+    <div class="example-box" style="background:var(--violet-light);">
+      <div class="visual-block">Maya has 34 stickers, gives 16 away. How many left?
+[ 34 total               ]
+[   16   ][      ?       ]
+→ 34 − 16 = 18 ✓</div>
+    </div>
+    <div class="tip-box"><span class="tip-icon">💡</span><span>Draw first, calculate second. This is the core Singapore habit for every word problem.</span></div>
+    <div class="ixl-section">
+      <div class="section-label">🎯 Olivia's IXL Skills</div>
+      <div class="ixl-intro"><strong>Draw the bar model on paper before every word problem</strong> in IXL — across all RIT levels.</div>
+      <div class="ixl-grid">
+        <div class="ixl-row">
+          <span class="ixl-label">Addition word problems to 10 <span class="rit-badge rit-low">RIT &lt;168</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/addition-word-problems-sums-up-to-10" target="_blank">P6D</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/write-addition-sentences-for-word-problems-with-pictures-sums-up-to-10" target="_blank">6R9</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/addition-sentences-for-word-problems-sums-up-to-10" target="_blank">ZE8</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Subtraction word problems to 10 <span class="rit-badge rit-low">RIT &lt;168</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/subtraction-word-problems-up-to-10" target="_blank">7NL</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/write-subtraction-sentences-for-word-problems-with-pictures-up-to-10" target="_blank">XEF</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/subtraction-sentences-for-word-problems-up-to-10" target="_blank">R2J</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Unknown sums & differences to 10 <span class="rit-badge rit-low">RIT &lt;168</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/word-problems-with-unknown-sums-and-differences-up-to-10" target="_blank">PQY</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/match-word-problems-to-addition-and-subtraction-sentences-up-to-10" target="_blank">BF9</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Word problems to 20 <span class="rit-badge rit-mid">RIT 168–175</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/addition-word-problems-sums-up-to-20" target="_blank">KY5</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/subtraction-word-problems-up-to-20" target="_blank">9Q9</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/add-three-numbers-word-problems" target="_blank">Z7S</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/word-problems-with-sum-or-difference-unknown-up-to-20" target="_blank">YZM</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Perimeter word problems <span class="rit-badge rit-high">RIT 189–194</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/perimeter-word-problems" target="_blank">CLD</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="video-section">
+      <div class="section-label">📺 Watch & Learn</div>
+      <div class="video-links">
+        <a class="video-link" href="https://www.youtube.com/watch?v=ICE34-T7WvU" target="_blank"><div class="video-play">▶</div><div class="video-meta"><span>Easy Steps to Draw Bar Models Like a Pro</span><span class="video-source">YouTube · Singapore Math Method</span></div></a>
+        <a class="video-link" href="https://www.youtube.com/playlist?list=PLEWrJx7VQLkcyX7bYkci_tCkn0Y-uSbDk" target="_blank"><div class="video-play">▶</div><div class="video-meta"><span>Bar Model: Beginner to Expert (Full Playlist)</span><span class="video-source">YouTube · Practicle Math</span></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 4: Place Value -->
+<div class="strategy-card" data-tags="number-sense addition subtraction">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-icon" style="background:var(--green-light);">🟢</div>
+    <div class="card-meta">
+      <h2>Place Value Decomposition</h2>
+      <span class="tag" style="background:var(--green-light);color:var(--green);">Number Sense · Addition · Subtraction</span>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="section-label">What it is</div>
+    <p style="font-size:0.9rem;">Break numbers into hundreds, tens, and ones before operating. Builds deep number sense instead of rote column arithmetic.</p>
+    <div class="section-label">Steps</div>
+    <ol class="steps">
+      <li>Expand each number by place value.</li>
+      <li>Add or subtract each place value group separately.</li>
+      <li>Combine the results.</li>
+    </ol>
+    <div class="example-box" style="background:var(--green-light);">
+      <div class="visual-block">347 + 256:
+300+200=500  40+50=90  7+6=13
+500 + 90 + 13 = 603 ✓</div>
+    </div>
+    <div class="tip-box"><span class="tip-icon">💡</span><span>Write the expanded form on paper before every multi-digit IXL problem. Prevents careless column errors.</span></div>
+    <div class="ixl-section">
+      <div class="section-label">🎯 Olivia's IXL Skills</div>
+      <div class="ixl-intro"><strong>Expand the number on paper first</strong>, then solve the IXL problem.</div>
+      <div class="ixl-grid">
+        <div class="ixl-row">
+          <span class="ixl-label">Round to nearest ten or hundred <span class="rit-badge rit-high">RIT 195–200</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-2/round-to-the-nearest-ten-or-hundred" target="_blank">Q65</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Complete addition/subtraction — 3 digits <span class="rit-badge rit-high">RIT 195–200</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/complete-the-addition-sentence-up-to-three-digits" target="_blank">D69</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/balance-addition-equations-up-to-three-digits" target="_blank">7PE</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/complete-the-subtraction-sentence-up-to-three-digits" target="_blank">MD8</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/balance-subtraction-equations-up-to-three-digits" target="_blank">8VK</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Properties of addition <span class="rit-badge rit-high">RIT 195–200</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/properties-of-addition" target="_blank">NY2</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/complete-the-equation-using-properties-of-addition" target="_blank">CGS</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/add-using-properties" target="_blank">KYA</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="video-section">
+      <div class="section-label">📺 Watch & Learn</div>
+      <div class="video-links">
+        <a class="video-link" href="https://www.youtube.com/playlist?list=PLE32009038DDECA10" target="_blank"><div class="video-play">▶</div><div class="video-meta"><span>Singapore Math — Place Value Series</span><span class="video-source">YouTube · Khan Academy Singapore Math</span></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 5: Skip Counting -->
+<div class="strategy-card" data-tags="multiplication division">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-icon" style="background:var(--coral-light);">🔴</div>
+    <div class="card-meta">
+      <h2>Skip Counting & Equal Groups</h2>
+      <span class="tag" style="background:var(--coral-light);color:var(--coral);">Multiplication · Division</span>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="section-label">What it is</div>
+    <p style="font-size:0.9rem;">Multiplication is repeated addition of equal groups. Division is splitting into equal groups. Build the concept before memorizing facts.</p>
+    <div class="section-label">Steps</div>
+    <ol class="steps">
+      <li>Draw the number of <strong>groups</strong> (circles).</li>
+      <li>Put the same number of dots in each group.</li>
+      <li>Count all dots — that's the product.</li>
+      <li>Write: groups × per group = total</li>
+    </ol>
+    <div class="example-box" style="background:var(--coral-light);">
+      <div class="visual-block">( ● ● ● ●)  ( ● ● ● ●)  ( ● ● ● ●)
+3 groups of 4 = 12 ✓
+
+12 ÷ 3 = 4 (share 12 equally among 3)</div>
+    </div>
+    <div class="tip-box"><span class="tip-icon">💡</span><span>Pair multiplication and division facts together. If she knows 3×4=12, she also knows 12÷3=4 and 12÷4=3.</span></div>
+    <div class="ixl-section">
+      <div class="section-label">🎯 Olivia's IXL Skills</div>
+      <div class="ixl-intro"><strong>Draw equal groups on paper</strong> and skip-count aloud before solving.</div>
+      <div class="ixl-grid">
+        <div class="ixl-row">
+          <span class="ixl-label">Multiply by a multiple of ten <span class="rit-badge rit-high">RIT 195–200</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/multiply-by-a-multiple-of-ten" target="_blank">MS6</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Area models — 1-digit × 2-digit <span class="rit-badge rit-high">RIT 189–194</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/multiply-one-digit-numbers-by-two-digit-numbers-using-area-models" target="_blank">V9Q</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/multiply-one-digit-numbers-by-two-digit-numbers-using-area-models-ii" target="_blank">QXM</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Area models — 1-digit × 3-digit <span class="rit-badge rit-high">RIT 189–194</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/multiply-one-digit-numbers-by-three-digit-numbers-using-area-models" target="_blank">KLZ</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/multiply-one-digit-numbers-by-three-digit-numbers-using-area-models-ii" target="_blank">HQP</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="video-section">
+      <div class="section-label">📺 Watch & Learn</div>
+      <div class="video-links">
+        <a class="video-link" href="https://www.youtube.com/watch?v=gFeleEJJZF0" target="_blank"><div class="video-play">▶</div><div class="video-meta"><span>Mental Math for Multiplication (Skip Counting)</span><span class="video-source">YouTube · Singapore Math Thailand</span></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 6: Fraction Bars -->
+<div class="strategy-card" data-tags="fractions">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-icon" style="background:var(--amber-light);">🟠</div>
+    <div class="card-meta">
+      <h2>Fraction Bars & Part of a Whole</h2>
+      <span class="tag" style="background:var(--amber-light);color:#b07800;">Fractions</span>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="section-label">What it is</div>
+    <p style="font-size:0.9rem;">Draw a bar = the whole. Divide into equal parts (denominator). Shade the parts you have (numerator). Visual first, abstract second.</p>
+    <div class="section-label">Steps</div>
+    <ol class="steps">
+      <li>Draw a rectangle (the <strong>whole</strong>).</li>
+      <li>Divide into equal parts = the <strong>denominator</strong>.</li>
+      <li>Shade parts = the <strong>numerator</strong>.</li>
+      <li>For equivalent fractions: draw a second same-size bar, divide differently, shade same amount.</li>
+    </ol>
+    <div class="example-box" style="background:var(--amber-light);">
+      <div class="visual-block">[▓▓▓][▓▓▓][▓▓▓][   ] = 3/4
+
+Same bar ÷ 8 parts, shade 6:
+[▓▓][▓▓][▓▓][▓▓][▓▓][▓▓][  ][  ] = 6/8
+→ 3/4 = 6/8 ✓</div>
+    </div>
+    <div class="tip-box"><span class="tip-icon">💡</span><span>Always ask: "Are the parts equal?" Use grid paper so parts stay even.</span></div>
+    <div class="ixl-section">
+      <div class="section-label">🎯 Olivia's IXL Skills</div>
+      <div class="ixl-intro"><strong>Draw the fraction bar on grid paper</strong> before every fractions skill. This is the single most important habit for the RIT 195–200 fractions section.</div>
+      <div class="ixl-grid">
+        <div class="ixl-row">
+          <span class="ixl-label">Equal parts — halves, thirds, fourths <span class="rit-badge rit-high">RIT 189–194</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-2/make-halves-thirds-and-fourths" target="_blank">HGP</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-2/make-sixths-and-eighths" target="_blank">KTM</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/make-halves-thirds-fourths-sixths-and-eighths" target="_blank">JHE</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/identify-equal-parts" target="_blank">FHY</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Equivalent fractions — strips & area models <span class="rit-badge rit-high">RIT 195–200</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/find-equivalent-fractions-using-fraction-strips" target="_blank">LXP</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/find-equivalent-fractions-using-area-models-one-model" target="_blank">6DY</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/find-equivalent-fractions-using-area-models-two-models" target="_blank">ZJ2</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Equivalent fractions — number lines <span class="rit-badge rit-high">RIT 195–200</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/identify-equivalent-fractions-on-number-lines" target="_blank">HYM</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/find-equivalent-fractions-using-number-lines" target="_blank">JL8</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/graph-equivalent-fractions-on-number-lines" target="_blank">WPQ</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Identify & find equivalent fractions <span class="rit-badge rit-high">RIT 195–200</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/identify-equivalent-fractions" target="_blank">7DA</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/find-equivalent-fractions" target="_blank">WMX</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/find-equivalent-fractions-with-denominators-of-10-and-100" target="_blank">RB2</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/write-fractions-in-lowest-terms" target="_blank">YM2</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Compare fractions <span class="rit-badge rit-high">RIT 195–200</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/compare-fractions-using-models" target="_blank">MJ2</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/compare-fractions" target="_blank">78D</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/compare-fractions-using-number-lines" target="_blank">38T</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/compare-fractions-in-recipes" target="_blank">9BK</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Fractions equivalent to whole numbers <span class="rit-badge rit-high">RIT 195–200</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/select-fractions-equivalent-to-whole-numbers-using-models" target="_blank">GKZ</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/select-fractions-equivalent-to-whole-numbers" target="_blank">42U</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/find-fractions-equivalent-to-whole-numbers" target="_blank">KCE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="video-section">
+      <div class="section-label">📺 Watch & Learn</div>
+      <div class="video-links">
+        <a class="video-link" href="https://www.youtube.com/watch?v=eETHvQLHHkM" target="_blank"><div class="video-play">▶</div><div class="video-meta"><span>Singapore Math Grade 4 — Fractions</span><span class="video-source">YouTube · Marshall Cavendish "My Pals Are Here" 4B</span></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 7: Anchor 5 -->
+<div class="strategy-card" data-tags="number-sense addition subtraction">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-icon" style="background:var(--teal-light);">✋</div>
+    <div class="card-meta">
+      <h2>Anchor 5 (Using 5 as a Benchmark)</h2>
+      <span class="tag" style="background:var(--teal-light);color:var(--teal);">Number Sense · Addition</span>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="section-label">What it is</div>
+    <p style="font-size:0.9rem;">Use 5 as a mental stopping point before bridging to 10. Leverages fingers naturally and simplifies facts within 10.</p>
+    <div class="section-label">Steps</div>
+    <ol class="steps">
+      <li>Break one addend into a part that reaches 5.</li>
+      <li>Combine to make 5, then add the leftover.</li>
+    </ol>
+    <div class="example-box" style="background:var(--teal-light);">
+      <div class="visual-block">4 + 7: think 4 + 6 = 10, + 1 = 11 ✓
+Or: 7 = 5+2, so 4+5=9, 9+2=11 ✓</div>
+    </div>
+    <div class="tip-box"><span class="tip-icon">💡</span><span>Use this for all facts within 10 before graduating to Make 10. Start here if Olivia is struggling with the foundational RIT &lt;168 skills.</span></div>
+    <div class="ixl-section">
+      <div class="section-label">🎯 Olivia's IXL Skills</div>
+      <div class="ixl-intro"><strong>Use Anchor 5 for all facts within 10.</strong> These overlap with the Number Bonds skills — both strategies work together.</div>
+      <div class="ixl-grid">
+        <div class="ixl-row">
+          <span class="ixl-label">Ways to make a number — addition to 10 <span class="rit-badge rit-low">RIT &lt;168</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/ways-to-make-a-number-addition-sentences-up-to-10" target="_blank">K48</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/make-a-number-using-addition-sums-up-to-10" target="_blank">VSE</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Add and subtract with 0 <span class="rit-badge rit-low">RIT &lt;168</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/add-and-subtract-with-0" target="_blank">Y68</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/addition-and-subtraction-facts-numbers-up-to-10" target="_blank">V7A</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Sort addition & subtraction facts <span class="rit-badge rit-low">RIT &lt;168</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/sort-addition-and-subtraction-facts-up-to-10" target="_blank">NVZ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="video-section">
+      <div class="section-label">📺 Watch & Learn</div>
+      <div class="video-links">
+        <a class="video-link" href="https://www.khanacademy.org/math/early-math/cc-early-math-add-sub-basics/cc-early-math-make-10/e/making-ten" target="_blank"><div class="video-play">▶</div><div class="video-meta"><span>Making 5 and Making 10 — Interactive</span><span class="video-source">Khan Academy · Early Math</span></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 8: CUBES -->
+<div class="strategy-card" data-tags="word-problems">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-icon" style="background:var(--violet-light);">🧊</div>
+    <div class="card-meta">
+      <h2>CUBES Word Problem Strategy</h2>
+      <span class="tag" style="background:var(--violet-light);color:var(--violet);">Word Problems</span>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="section-label">What it is</div>
+    <p style="font-size:0.9rem;">Annotate every word problem before solving. Slows down impulsive wrong-operation choices.</p>
+    <div class="section-label">The CUBES Steps</div>
+    <ol class="steps">
+      <li><strong>C</strong>ircle the numbers.</li>
+      <li><strong>U</strong>nderline the question.</li>
+      <li><strong>B</strong>ox key words (more than, fewer, total, each, share).</li>
+      <li><strong>E</strong>liminate unneeded info.</li>
+      <li><strong>S</strong>olve — draw a bar model first!</li>
+    </ol>
+    <div class="example-box" style="background:var(--violet-light);">
+      <div class="visual-block">Circle: 32, 14, 5
+Underline: "How many left?"
+Box: "gave" → subtraction
+→ 32 − 14 − 5 = 13 ✓</div>
+    </div>
+    <div class="tip-box"><span class="tip-icon">💡</span><span>Make a CUBES bookmark. Use alongside bar model drawing — CUBES identifies the operation, bar model visualizes it.</span></div>
+    <div class="ixl-section">
+      <div class="section-label">🎯 Olivia's IXL Skills</div>
+      <div class="ixl-intro"><strong>Use CUBES + Bar Model together</strong> for every word problem in IXL.</div>
+      <div class="ixl-grid">
+        <div class="ixl-row">
+          <span class="ixl-label">Match word problems to equations — to 10 <span class="rit-badge rit-low">RIT &lt;168</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/match-word-problems-to-addition-and-subtraction-sentences-up-to-10" target="_blank">BF9</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/word-problems-with-unknown-sums-and-differences-up-to-10" target="_blank">PQY</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Add 3 numbers — word problems <span class="rit-badge rit-mid">RIT 168–175</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/add-three-numbers-word-problems" target="_blank">Z7S</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Match word problems — up to 20 <span class="rit-badge rit-mid">RIT 168–175</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/match-word-problems-to-addition-and-subtraction-sentences-up-to-20" target="_blank">9LJ</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/word-problems-with-sum-or-difference-unknown-up-to-20" target="_blank">YZM</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Compare fractions in recipes <span class="rit-badge rit-high">RIT 195–200</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/compare-fractions-in-recipes" target="_blank">9BK</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="video-section">
+      <div class="section-label">📺 Watch & Learn</div>
+      <div class="video-links">
+        <a class="video-link" href="https://www.youtube.com/watch?v=xtbbS-q6mZA" target="_blank"><div class="video-play">▶</div><div class="video-meta"><span>Singapore Math Problem Solving — Model Drawing</span><span class="video-source">YouTube · Practicle Math</span></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 9: Compensation -->
+<div class="strategy-card" data-tags="addition subtraction">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-icon" style="background:var(--green-light);">⚖️</div>
+    <div class="card-meta">
+      <h2>Compensation Strategy</h2>
+      <span class="tag" style="background:var(--green-light);color:var(--green);">Addition · Subtraction</span>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="section-label">What it is</div>
+    <p style="font-size:0.9rem;">Round one number to the nearest 10, calculate easily, then adjust the answer.</p>
+    <div class="section-label">Steps</div>
+    <ol class="steps">
+      <li>Round one number up to the nearest 10.</li>
+      <li>Do the easier calculation.</li>
+      <li>Compensate: undo what you changed.</li>
+    </ol>
+    <div class="example-box" style="background:var(--green-light);">
+      <div class="visual-block">67 + 29 → round 29 to 30
+67 + 30 = 97, then − 1 = 96 ✓
+
+85 − 38 → round 38 to 40
+85 − 40 = 45, then + 2 = 47 ✓</div>
+    </div>
+    <div class="tip-box"><span class="tip-icon">💡</span><span>"What I did to the problem, I undo for the answer." Works best once number bonds and place value are solid.</span></div>
+    <div class="ixl-section">
+      <div class="section-label">🎯 Olivia's IXL Skills</div>
+      <div class="ixl-intro"><strong>Use compensation for any 2–3 digit problem</strong> where one number ends in 8 or 9. Write the steps on paper first.</div>
+      <div class="ixl-grid">
+        <div class="ixl-row">
+          <span class="ixl-label">Balance addition/subtraction — 3 digits <span class="rit-badge rit-high">RIT 195–200</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/balance-addition-equations-up-to-three-digits" target="_blank">7PE</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/balance-subtraction-equations-up-to-three-digits" target="_blank">8VK</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Ways to make a number — up to 20 <span class="rit-badge rit-mid">RIT 168–175</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-1/addition-and-subtraction-ways-to-make-a-number" target="_blank">Q8E</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-2/complete-addition-and-subtraction-equations-up-to-20" target="_blank">W7T</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="video-section">
+      <div class="section-label">📺 Watch & Learn</div>
+      <div class="video-links">
+        <a class="video-link" href="https://m.youtube.com/watch?v=Ss5zHRKbbaM" target="_blank"><div class="video-play">▶</div><div class="video-meta"><span>Compensation Method — Addition & Subtraction</span><span class="video-source">YouTube · Mental Math Strategies</span></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 10: Array Model -->
+<div class="strategy-card" data-tags="multiplication">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-icon" style="background:var(--coral-light);">🔲</div>
+    <div class="card-meta">
+      <h2>Array Model for Multiplication</h2>
+      <span class="tag" style="background:var(--coral-light);color:var(--coral);">Multiplication</span>
+    </div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="section-label">What it is</div>
+    <p style="font-size:0.9rem;">Rows and columns of dots make multiplication visual and reveal the commutative property. Directly connects to Olivia's IXL area model skills.</p>
+    <div class="section-label">Steps</div>
+    <ol class="steps">
+      <li>First number = number of <strong>rows</strong>.</li>
+      <li>Second number = number of <strong>columns</strong>.</li>
+      <li>Count total or skip-count by rows.</li>
+      <li>Rotate to show 3×5 = 5×3.</li>
+    </ol>
+    <div class="example-box" style="background:var(--coral-light);">
+      <div class="visual-block">3 × 5:
+● ● ● ● ●
+● ● ● ● ●
+● ● ● ● ●  = 15
+
+Area model version → same thing, bigger numbers!</div>
+    </div>
+    <div class="tip-box"><span class="tip-icon">💡</span><span>Graph paper arrays at home = direct prep for IXL skills V9Q, QXM, KLZ, FLQ. The array IS the area model.</span></div>
+    <div class="ixl-section">
+      <div class="section-label">🎯 Olivia's IXL Skills</div>
+      <div class="ixl-intro"><strong>Draw the array or area model on graph paper</strong> before completing IXL area problems.</div>
+      <div class="ixl-grid">
+        <div class="ixl-row">
+          <span class="ixl-label">Area models — 1×2 digit <span class="rit-badge rit-high">RIT 189–194</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/multiply-one-digit-numbers-by-two-digit-numbers-using-area-models" target="_blank">V9Q</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/multiply-one-digit-numbers-by-two-digit-numbers-using-area-models-ii" target="_blank">QXM</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Area models — 1×3 digit <span class="rit-badge rit-high">RIT 189–194</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/multiply-one-digit-numbers-by-three-digit-numbers-using-area-models" target="_blank">KLZ</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-4/multiply-one-digit-numbers-by-three-digit-numbers-using-area-models-ii" target="_blank">HQP</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Find area — unit squares & rectangles <span class="rit-badge rit-high">RIT 189–194</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/find-the-area-of-figures-made-of-unit-squares" target="_blank">FLQ</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/multiply-to-find-the-area-of-a-rectangle-made-of-unit-squares" target="_blank">S7G</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/tile-a-rectangle-and-find-the-area" target="_blank">EKK</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/find-the-area-of-a-tiled-rectangle-using-the-distributive-property" target="_blank">EFG</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-label">Select/create rectangles with given area <span class="rit-badge rit-high">RIT 189–194</span></span>
+          <div class="ixl-chips">
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/select-figures-with-a-given-area" target="_blank">XR6</a>
+            <a class="ixl-chip" href="https://www.ixl.com/math/grade-3/create-rectangles-with-a-given-area" target="_blank">V73</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="video-section">
+      <div class="section-label">📺 Watch & Learn</div>
+      <div class="video-links">
+        <a class="video-link" href="https://www.generationgenius.com/videolessons/intro-to-multiplication/" target="_blank"><div class="video-play">▶</div><div class="video-meta"><span>Intro to Multiplication — Arrays & Equal Groups</span><span class="video-source">Generation Genius · Grades 3–5</span></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<script>
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    body.classList.toggle('open');
+    chevron.classList.toggle('open');
+  }
+  function filter(tag, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.strategy-card').forEach(card => {
+      if (tag === 'all') { card.classList.remove('hidden'); }
+      else {
+        const tags = card.dataset.tags.split(' ');
+        card.classList.toggle('hidden', !tags.includes(tag));
+      }
+    });
+  }
+</script>
+</body>
+</html>
